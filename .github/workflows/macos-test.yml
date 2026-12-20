@@ -1,0 +1,15 @@
+﻿name: macOS Test
+on: [push]
+jobs:
+  test-mac:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Python syntax
+        run: python -m py_compile MAC/*.py
+      - name: Install dependencies
+        run: |
+          if [ -f MAC/requirements.txt ]; then pip install -r MAC/requirements.txt; fi
